@@ -1,4 +1,4 @@
-# :mortar_board: Practice 5
+# :mortar_board: Practice 6
 
 [![License:
 GPL-3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://choosealicense.com/licenses/gpl-3.0/)
