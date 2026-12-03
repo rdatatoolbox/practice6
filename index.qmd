@@ -1,0 +1,101 @@
+---
+title: "World Ursidae analysis"
+author: "Jane Doe"
+date: "`r format(Sys.time(), '%Y/%m/%d')`"
+format:
+  html:
+    embed-resources: true
+    theme: united
+    toc: true
+execute:
+  echo: true
+  eval: true
+  message: false
+  fig-width: 7
+  fig-height: 7
+knitr:
+  opts_chunk: 
+    collapse: true
+    out-width: "100%"
+    dpi: 300
+---
+
+# Data importation
+
+## Mammals species list
+
+
+```{r}
+#| label: 'print-data-1'
+#| echo: false
+
+targets::tar_read(sp_list_data) |>
+  head() |>
+  knitr::kable(
+    caption = "Content of the `wildfinder-mammals_list` file"
+  )
+```
+
+
+## Ecoregions list
+
+
+```{r}
+#| label: 'print-data-2'
+#| echo: false
+
+targets::tar_read(eco_list_data) |>
+  head() |>
+  knitr::kable(
+    caption = "Content of the `wildfinder-ecoregions_list` file"
+  )
+
+```
+
+
+## Merging table
+
+```{r}
+#| label: 'print-data-3'
+#| echo: false
+
+targets::tar_read(eco_sp_data) |>
+  head() |>
+  knitr::kable(
+    caption = "Content of the `wildfinder-ecoregions_species` file"
+  )
+```
+
+# Count ecoregions
+
+```{r}
+#| label: 'print-data-4'
+#| echo: false
+
+targets::tar_read(count_data) |>
+  knitr::kable(
+    caption = "Content of the `wildfinder-ecoregions_species` file"
+  )
+```
+
+
+```{r}
+#| label: 'plot-count'
+#| echo: false
+#| out-width: '80%'
+#| fig-cap: "Number of ecoregions per Ursidae species"
+
+## Barplot ----
+targets::tar_read(barplot)
+```
+
+# The pipeline
+
+
+```{r}
+#| label: 'pipeline'
+#| echo: false
+
+## Barplot ----
+targets::tar_glimpse(targets_only = FALSE)
+```
